@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcances del Servicio · Contrato · GB Neuroeducación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111827; --ink-mid:#374151; --ink-soft:#6B7280;
+  --paper:#F9FAFB; --card:#FFFFFF; --line:#E5E7EB;
+  --gold:#B45309; --gold-light:#FEF3C7; --gold-border:#FDE68A;
+  --blue:#1D4ED8; --blue-light:#EFF6FF; --blue-border:#BFDBFE;
+  --green:#065F46; --green-light:#ECFDF5; --green-border:#6EE7B7;
+  --red:#991B1B; --red-light:#FEF2F2; --red-border:#FCA5A5;
+  --slate:#0F172A;
+  --N1:#DC2626; --N2:#2563EB; --N3:#7C3AED;
+  --disp:'Baloo 2',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:15px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 28px}
+
+/* ── HEADER ── */
+.header{background:var(--slate);color:#fff;padding:0}
+.header-top{display:flex;align-items:stretch;min-height:120px}
+.header-left{background:#B45309;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;min-width:260px}
+.header-left .doc-tipo{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
+.header-left h1{font-family:var(--disp);font-weight:800;font-size:22px;color:#fff;line-height:1.1}
+.header-right{flex:1;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.header-right .parties{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.party-block .pl{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9CA3AF;margin-bottom:4px}
+.party-block .pn{font-family:var(--disp);font-weight:700;font-size:16px;color:#fff}
+.party-block .ps{font-size:12.5px;color:#9CA3AF}
+.vs{font-family:var(--disp);font-weight:800;font-size:18px;color:#B45309;align-self:center;text-align:center}
+.header-meta{background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.08);padding:12px 32px;display:flex;gap:32px;flex-wrap:wrap}
+.hm-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#9CA3AF}
+.hm-item b{color:#E5E7EB}
+
+/* ── AVISO LEGAL ── */
+.aviso{background:var(--gold-light);border-left:4px solid #B45309;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;margin:28px 0 0}
+.aviso .ai{font-size:20px;flex:none;margin-top:1px}
+.aviso p{font-size:13.5px;color:var(--gold);line-height:1.55}
+.aviso p b{color:#92400E}
+
+/* ── SECTIONS ── */
+.sec{padding:36px 0}
+.sec-head{margin-bottom:22px;display:flex;align-items:flex-start;gap:16px}
+.sec-num{font-family:var(--mono);font-weight:700;font-size:11px;background:var(--slate);color:#fff;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;margin-top:3px}
+.sec-text h2{font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.1}
+.sec-text p{color:var(--ink-soft);font-size:13.5px;margin-top:5px;max-width:75ch}
+hr.div{border:0;border-top:1px solid var(--line);margin:0}
+
+/* ── PARTES ── */
+.partes-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.parte{border-radius:12px;padding:22px;border:1px solid var(--line)}
+.parte.proveedor{background:var(--blue-light);border-color:var(--blue-border)}
+.parte.cliente{background:var(--green-light);border-color:var(--green-border)}
+.parte .ptag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.parte.proveedor .ptag{color:var(--blue)}
+.parte.cliente .ptag{color:var(--green)}
+.parte h3{font-family:var(--disp);font-weight:700;font-size:19px;margin-bottom:6px}
+.parte .prows{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.parte .pr{display:flex;gap:10px;font-size:13.5px}
+.parte .pr b{color:var(--ink-soft);width:110px;flex:none;font-weight:600}
+
+/* ── PI ── */
+.pi-box{background:var(--gold-light);border:2px solid var(--gold-border);border-radius:12px;padding:20px 22px}
+.pi-box h4{font-family:var(--disp);font-weight:700;font-size:17px;color:#92400E;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pi-box ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.pi-box ul li{font-size:13.5px;color:#78350F;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.pi-box ul li::before{content:'•';color:#B45309;font-size:18px;flex:none;margin-top:-1px}
+
+/* ── ESPINA ── */
+.espina{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.espina-header{display:grid;grid-template-columns:130px 1fr 1fr 1fr 1fr 1fr;background:var(--slate);color:#fff;padding:10px 16px;gap:8px}
+.espina-header span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#9CA3AF}
+.escalon{display:grid;grid-template-columns:130px 1fr 1fr 1fr 1fr 1fr;padding:13px 16px;gap:8px;border-bottom:1px solid var(--line);align-items:start}
+.escalon:last-child{border-bottom:0}
+.escalon:hover{background:#F8FAFC}
+.escalon.n1{border-left:4px solid var(--N1)}
+.escalon.n2{border-left:4px solid var(--N2)}
+.escalon.n3{border-left:4px solid var(--N3)}
+.e-tag{display:flex;flex-direction:column;gap:3px}
+.e-tag b{font-family:var(--disp);font-weight:700;font-size:15px}
+.e-tag small{font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px}
+.e-tag .banda{font-size:11px;font-weight:600;margin-top:2px}
+.n1 .e-tag .banda{color:var(--N1)} .n2 .e-tag .banda{color:var(--N2)} .n3 .e-tag .banda{color:var(--N3)}
+.area{font-size:12.5px;color:var(--ink-mid);line-height:1.45}
+.area b{display:block;font-size:11px;font-family:var(--mono);color:var(--ink-soft);margin-bottom:2px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.abp-flag{grid-column:1/-1;background:var(--gold-light);border:1px solid var(--gold-border);border-radius:7px;padding:7px 12px;font-size:12.5px;color:#92400E;font-weight:600;display:flex;align-items:center;gap:8px;margin-top:6px}
+
+/* ── RECURSOS ── */
+.recursos-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.recursos-table thead tr{background:var(--slate);color:#fff}
+.recursos-table th{padding:12px 14px;text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:#9CA3AF}
+.recursos-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.recursos-table tr:last-child td{border-bottom:0}
+.recursos-table tr:hover td{background:#F9FAFB}
+.recursos-table .nivel-band{font-family:var(--mono);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:5px}
+.rb1{background:rgba(220,38,38,.1);color:var(--N1)}
+.rb2{background:rgba(37,99,235,.1);color:var(--N2)}
+.rb3{background:rgba(124,58,237,.1);color:var(--N3)}
+.rbm{background:#F3F4F6;color:var(--ink-soft)}
+.r-name{font-weight:600;font-size:14px}
+.r-desc{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.r-price{font-family:var(--mono);font-weight:700;font-size:13.5px;text-align:right;white-space:nowrap}
+.r-total{font-family:var(--mono);font-weight:700;font-size:13.5px;text-align:right;color:var(--N2)}
+.r-link{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;font-weight:700;color:#1D4ED8;text-decoration:none;background:var(--blue-light);border:1px solid var(--blue-border);border-radius:6px;padding:4px 9px;white-space:nowrap;transition:.12s}
+.r-link:hover{background:#1D4ED8;color:#fff}
+.r-link::after{content:'↗';font-size:10px}
+.recursos-subtotal{background:#F1F5F9;font-weight:700}
+.recursos-subtotal td{font-family:var(--mono);color:var(--ink);padding:11px 14px}
+.recursos-grand{background:var(--slate);color:#fff}
+.recursos-grand td{padding:14px;font-family:var(--disp);font-size:17px;font-weight:700}
+.recursos-grand td:last-child{color:#FCD34D;text-align:right;font-size:20px}
+.nota-recursos{background:#F1F5F9;border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--ink-soft);margin-top:10px}
+.nota-recursos b{color:var(--ink)}
+
+/* ── SERVICIOS ── */
+.servicios-wrap{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.serv-nivel{border-bottom:1px solid var(--line)}
+.serv-nivel:last-child{border-bottom:0}
+.sn-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.sn-head.n1{background:rgba(220,38,38,.05);border-left:5px solid var(--N1)}
+.sn-head.n2{background:rgba(37,99,235,.05);border-left:5px solid var(--N2)}
+.sn-head.n3{background:rgba(124,58,237,.05);border-left:5px solid var(--N3)}
+.sn-title h3{font-family:var(--disp);font-weight:700;font-size:18px}
+.sn-title small{font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.3px}
+.sn-value{font-family:var(--disp);font-weight:800;font-size:26px}
+.n1 .sn-value{color:var(--N1)} .n2 .sn-value{color:var(--N2)} .n3 .sn-value{color:var(--N3)}
+.sn-body{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card)}
+.sn-col{padding:18px 22px;border-right:1px solid var(--line)}
+.sn-col:last-child{border-right:0}
+.sn-col h4{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.sn-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.sn-col ul li{font-size:13.5px;display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.sn-col ul li::before{content:'✓';color:#059669;font-weight:700;flex:none;font-size:13px}
+.excl{color:var(--ink-soft)}
+.sn-col ul li.excl::before{content:'—';color:#D1D5DB}
+
+/* ── PAGOS ── */
+.pagos-timeline{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pago-row{display:grid;grid-template-columns:60px 1fr 1fr 160px;align-items:center;gap:0;border-bottom:1px solid var(--line)}
+.pago-row:last-child{border-bottom:0}
+.pago-row.header-row{background:var(--slate)}
+.pago-row.header-row span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#9CA3AF;padding:11px 16px}
+.pago-row.total-row{background:#F1F5F9}
+.pago-row.total-row .pc,.pago-row.total-row .pd,.pago-row.total-row .pm{font-weight:700}
+.pn-num{padding:16px;background:var(--gold-light);border-right:1px solid var(--gold-border);text-align:center;font-family:var(--disp);font-weight:800;font-size:22px;color:#B45309;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.pago-row.total-row .pn-num{background:#E5E7EB;color:var(--ink-soft)}
+.pc{padding:14px 16px;border-right:1px solid var(--line)}
+.pc b{display:block;font-weight:600;font-size:14px;margin-bottom:3px}
+.pc span{font-size:12.5px;color:var(--ink-soft)}
+.pd{padding:14px 16px;border-right:1px solid var(--line);font-size:13.5px;color:var(--ink-mid)}
+.pm{padding:14px 16px;text-align:right}
+.pm .pv{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--ink)}
+.pm .pp{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);margin-top:2px}
+.pm.firma .pv{color:#B45309}
+.pm.total-final .pv{color:var(--N2);font-size:26px}
+
+/* ── EXCLUSIONES ── */
+.excl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.excl-card{border-radius:10px;padding:18px;border:1px solid}
+.excl-card.out{background:var(--red-light);border-color:var(--red-border)}
+.excl-card.in{background:var(--green-light);border-color:var(--green-border)}
+.excl-card h4{font-family:var(--disp);font-weight:700;font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.excl-card.out h4{color:var(--red)}
+.excl-card.in h4{color:var(--green)}
+.excl-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.excl-card ul li{font-size:13.5px;display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.excl-card.out ul li::before{content:'✕';color:var(--red);font-weight:700;flex:none}
+.excl-card.in ul li::before{content:'✓';color:var(--green);font-weight:700;flex:none}
+
+/* ── FIRMA ── */
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.firma-block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.firma-block .ftag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.firma-block .fline{height:1px;background:var(--line);margin:32px 0 8px}
+.firma-block .fname{font-size:13.5px;font-weight:600}
+.firma-block .frole{font-size:12.5px;color:var(--ink-soft)}
+.firma-block .ffields{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.ffield{display:flex;gap:10px;font-size:13px}
+.ffield b{color:var(--ink-soft);width:80px;flex:none;font-weight:600}
+
+footer{background:var(--slate);color:#6B7280;padding:20px 28px;text-align:center;font-family:var(--mono);font-size:11px;line-height:1.8;border-top:3px solid #B45309;margin-top:40px}
+footer b{color:#B45309}
+
+@media(max-width:800px){
+  .partes-grid,.espina-header,.escalon,.sn-body,.pagos-timeline .pago-row,.excl-grid,.firmas{grid-template-columns:1fr}
+  .espina-header,.escalon{display:flex;flex-wrap:wrap;gap:8px}
+  .pago-row{display:flex;flex-wrap:wrap}
+  .pn-num{min-width:50px}
+}
+@media print{
+  .header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-left">
+      <div class="doc-tipo">Documento de alcances</div>
+      <h1>Contrato de Servicios<br>Pedagógicos STEAM</h1>
+    </div>
+    <div class="header-right">
+      <div class="parties">
+        <div class="party-block">
+          <div class="pl">Proveedor del servicio</div>
+          <div class="pn">Hansel Peña Díaz</div>
+          <div class="ps">TSP Academy · tspacademy.com.co</div>
+        </div>
+        <div class="vs">↔</div>
+        <div class="party-block">
+          <div class="pl">Cliente / Institución</div>
+          <div class="pn">GB Neuroeducación</div>
+          <div class="ps">Puerto Rico</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="hm-item">📅 <b>Junio 2026</b></div>
+    <div class="hm-item">💵 <b>USD 8,400</b> · Valor total de servicios</div>
+    <div class="hm-item">🎓 <b>36 estudiantes</b> · 3 bandas etarias</div>
+    <div class="hm-item">📋 <b>Elaborado por:</b> TSP Academy para revisión y formalización por el abogado de GB</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- AVISO -->
+<div class="aviso">
+  <div class="ai">⚖️</div>
+  <p>Este documento describe los <b>alcances técnicos y pedagógicos del servicio</b> acordado entre las partes. Su propósito es servir de insumo para que el abogado de GB Neuroeducación elabore el contrato formal. Los valores, entregables y condiciones aquí descritos reflejan el acuerdo verbal ya establecido entre las partes.</p>
+</div>
+
+<!-- ════ 1. PARTES ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <div class="sec-text"><h2>Partes del contrato</h2><p>Identificación completa de las partes. El abogado debe solicitar los datos de identificación formal (número de identificación, dirección legal, representante legal en caso de persona jurídica).</p></div>
+  </div>
+  <div class="partes-grid">
+    <div class="parte proveedor">
+      <div class="ptag">Proveedor del servicio</div>
+      <h3>Hansel Peña Díaz</h3>
+      <div class="prows">
+        <div class="pr"><b>C.C.:</b> 94.300.774</div>
+        <div class="pr"><b>Expedida en:</b> Pradera, Valle del Cauca</div>
+        <div class="pr"><b>Empresa:</b> TSP Academy</div>
+        <div class="pr"><b>País:</b> Colombia</div>
+        <div class="pr"><b>Rol:</b> Consultor pedagógico STEAM, diseñador curricular y proveedor de la plataforma Ludens</div>
+      </div>
+    </div>
+    <div class="parte cliente">
+      <div class="ptag">Cliente / Institución</div>
+      <h3>GB Neuroeducación</h3>
+      <div class="prows">
+        <div class="pr"><b>Ubicación:</b> Puerto Rico</div>
+        <div class="pr"><b>Representante:</b> <span style="color:#9CA3AF;font-style:italic">[Completar por el abogado]</span></div>
+        <div class="pr"><b>Cargo:</b> <span style="color:#9CA3AF;font-style:italic">[Director / Rector / Representante legal]</span></div>
+        <div class="pr"><b>ID / RUC:</b> <span style="color:#9CA3AF;font-style:italic">[Completar por el abogado]</span></div>
+        <div class="pr"><b>Correo oficial:</b> <span style="color:#9CA3AF;font-style:italic">[Completar]</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ════ 2. ESPINA CURRICULAR ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <div class="sec-text"><h2>Espina curricular — objeto del contrato</h2><p>El programa cubre 3 niveles de formación, cada uno con 2 escalones de progresión, para 3 bandas etarias simultáneas. La progresión es por competencia, no por edad cronológica.</p></div>
+  </div>
+
+  <div class="espina">
+    <div class="espina-header">
+      <span>Escalón</span>
+      <span>🔧 Estructural</span>
+      <span>💻 Programación</span>
+      <span>⚡ Electrónica</span>
+      <span>🛠 Prototipado ABR</span>
+      <span>🧊 Modelación 3D</span>
+    </div>
+
+    <div class="escalon n1">
+      <div class="e-tag"><b>E1</b><small>Nivel 1 · Sub 1</small><span class="banda">Banda A · 3-5 años</span></div>
+      <div class="area"><b>Kit base</b>Bloques, magnetos, pajillas — equilibrio y estabilidad</div>
+      <div class="area"><b>Sin pantalla</b>Secuencias físicas — programar al compañero</div>
+      <div class="area"><b>Introducción</b>Circuito simple que enciende una luz</div>
+      <div class="area"><b>Tangible</b>Construir · probar · mejorar con material blando</div>
+      <div class="area"><b>Volumen</b>Formas 3D con plastilina y arcilla</div>
+    </div>
+
+    <div class="escalon n1">
+      <div class="e-tag"><b>E2</b><small>Nivel 1 · Sub 2</small><span class="banda">Banda A↗B</span></div>
+      <div class="area"><b>Mecanismos</b>Engranajes grandes, palanca simple</div>
+      <div class="area"><b>KIBO</b>Robot físico — bloques de madera con bucle</div>
+      <div class="area"><b>Sensores</b>Sensor → acción · cinta de cobre + LED</div>
+      <div class="area"><b>1er reto ABR</b>Reto cerrado con criterio de éxito</div>
+      <div class="area"><b>Representación</b>3 vistas del objeto construido</div>
+      <div class="abp-flag">▲ Proyecto Integrador de Cierre — Nivel 1: prototipo libre con los materiales del escalón</div>
+    </div>
+
+    <div class="escalon n2">
+      <div class="e-tag"><b>E3</b><small>Nivel 2 · Sub 1</small><span class="banda">Banda B · 6-10 años</span></div>
+      <div class="area"><b>Mecanismos</b>Chasis, engranajes, ruedas motrices</div>
+      <div class="area"><b>Bloques</b>SPIKE Essential — íconos y Scratch</div>
+      <div class="area"><b>Circuitos</b>LED + motor · Makey-Makey · cinta de cobre</div>
+      <div class="area"><b>Ciclo guiado</b>Diseño · construcción · prueba · mejora</div>
+      <div class="area"><b>Tinkercad</b>Introducción al modelado digital</div>
+    </div>
+
+    <div class="escalon n2">
+      <div class="e-tag"><b>E4</b><small>Nivel 2 · Sub 2</small><span class="banda">Banda B↗C</span></div>
+      <div class="area"><b>Tracción</b>Diferencial, transmisión de fuerza</div>
+      <div class="area"><b>Lógica</b>Condicionales y variables — micro:bit</div>
+      <div class="area"><b>Protoboard</b>Sensor de luz y distancia</div>
+      <div class="area"><b>Reto abierto</b>ABR por célula con restricciones</div>
+      <div class="area"><b>Impresión</b>Tinkercad → imprimir una pieza propia</div>
+      <div class="abp-flag">▲ Proyecto Integrador de Cierre — Nivel 2: vehículo con sensores y misión definida por la célula</div>
+    </div>
+
+    <div class="escalon n3">
+      <div class="e-tag"><b>E5</b><small>Nivel 3 · Sub 1</small><span class="banda">Banda C · 11-14 años</span></div>
+      <div class="area"><b>Robot móvil</b>Tracción diferencial avanzada</div>
+      <div class="area"><b>De bloques a texto</b>SPIKE Prime → Python</div>
+      <div class="area"><b>Múltiples</b>Sensores integrados, lógica de control</div>
+      <div class="area"><b>Con restricciones</b>ABR con condiciones del mundo real</div>
+      <div class="area"><b>Paramétrico</b>Fusion 360 básico — diseño funcional</div>
+    </div>
+
+    <div class="escalon n3">
+      <div class="e-tag"><b>E6</b><small>Nivel 3 · Sub 2</small><span class="banda">Banda C</span></div>
+      <div class="area"><b>Integración</b>Sistema mecánico completo</div>
+      <div class="area"><b>Texto completo</b>Python / C++ con Arduino</div>
+      <div class="area"><b>Sistema</b>Sensor-actuador integrado</div>
+      <div class="area"><b>Autónomo</b>Sistema autónomo completo</div>
+      <div class="area"><b>Funcional</b>Piezas impresas integradas al robot</div>
+      <div class="abp-flag">▲ Proyecto Integrador de Cierre — Nivel 3: robot autónomo presentado en feria pública</div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px;background:var(--blue-light);border:1px solid var(--blue-border);border-radius:8px;padding:13px 16px;font-size:13.5px;color:#1E40AF">
+    <b>Nota metodológica:</b> Cada escalón se desarrolla en 8 meses, con una sesión semanal de 90 minutos. La metodología base es Aprendizaje Basado en Retos (ABR), con un Proyecto Integrador de Cierre (ABP) al finalizar cada nivel. El programa opera con células de trabajo de 3 estudiantes con roles rotativos. El referente de estándares internacionales es CSTA K-12 (2017), ISTE Standards for Students (2016) y las guías UNESCO sobre IA y Educación.
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ════ 3. RECURSOS ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <div class="sec-text"><h2>Recurso didáctico recomendado</h2><p>Activo que adquiere GB Neuroeducación directamente. <b>No forma parte del costo de los servicios de TSP Academy.</b> Los links permiten verificar precios actuales. Ratio: 1 kit por cada 3 estudiantes (4 sets por nivel).</p></div>
+  </div>
+
+  <table class="recursos-table">
+    <thead>
+      <tr>
+        <th>Recurso</th>
+        <th>Nivel</th>
+        <th style="text-align:center">Cant.</th>
+        <th style="text-align:right">P. unit. USD</th>
+        <th style="text-align:right">Subtotal</th>
+        <th>Referencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- N1 -->
+      <tr>
+        <td><div class="r-name">KIBO 18 Robot Kit — KinderLab Robotics</div><div class="r-desc">Robot sin pantalla, bloques físicos de madera, sensores. Diseñado para PreK-2°. Basado en 20 años de investigación en desarrollo infantil.</div></td>
+        <td><span class="nivel-band rb1">Nivel 1 · A</span></td>
+        <td style="text-align:center" class="r-price">4</td>
+        <td class="r-price">$399</td>
+        <td class="r-total">$1,596</td>
+        <td><a href="https://www.amazon.com/KinderLab-Robotics-KIBO-18-Screen-Free/dp/B07T9GZR3Q" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Material didáctico base</div><div class="r-desc">Bloques de construcción, magnetos, pajillas, plastilina conductora, cinta de cobre, LEDs y pilas de botón para actividades de circuitos creativos.</div></td>
+        <td><span class="nivel-band rb1">Nivel 1 · A</span></td>
+        <td style="text-align:center" class="r-price">1 lote</td>
+        <td class="r-price">$150</td>
+        <td class="r-total">$150</td>
+        <td><a href="https://www.amazon.com/s?k=copper+tape+led+conductive+playdough+stem+classroom" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+
+      <tr class="recursos-subtotal">
+        <td colspan="4">Subtotal Nivel 1</td>
+        <td style="text-align:right">$1,746</td>
+        <td></td>
+      </tr>
+
+      <!-- N2 -->
+      <tr>
+        <td><div class="r-name">LEGO Education SPIKE Essential Set 45345</div><div class="r-desc">Hub inteligente de 2 puertos, 2 motores pequeños, sensor de color, matriz de luz, programación por íconos y bloques Scratch. Grados 1-5.</div></td>
+        <td><span class="nivel-band rb2">Nivel 2 · B</span></td>
+        <td style="text-align:center" class="r-price">4</td>
+        <td class="r-price">$360</td>
+        <td class="r-total">$1,440</td>
+        <td><a href="https://education.lego.com/en-us/products/lego-education-spike-essential-set/45345/" target="_blank" class="r-link">LEGO Education</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">BBC micro:bit V2 Club Pack (10 unidades)</div><div class="r-desc">Microcomputador programable 4×5 cm. Pantalla LED 5×5, botones, micrófono, altavoz, sensores de temperatura, luz y movimiento integrados.</div></td>
+        <td><span class="nivel-band rb2">Nivel 2 · B</span></td>
+        <td style="text-align:center" class="r-price">2 packs</td>
+        <td class="r-price">$165</td>
+        <td class="r-total">$330</td>
+        <td><a href="https://www.amazon.com/s?k=microbit+v2+club+pack+10+units" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Makey Makey Classic Invention Kit</div><div class="r-desc">Convierte objetos cotidianos (frutas, agua, papel aluminio) en controles interactivos. Introduce circuitos sin necesidad de soldadura.</div></td>
+        <td><span class="nivel-band rb2">Nivel 2 · B</span></td>
+        <td style="text-align:center" class="r-price">4</td>
+        <td class="r-price">$50</td>
+        <td class="r-total">$200</td>
+        <td><a href="https://www.amazon.com/Makey-MaKey-Classic-Invention-Educators/dp/B008SFLEPE" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Kit de electrónica básica</div><div class="r-desc">Protoboards, cables jumper, LEDs, resistencias, sensores de luz y distancia. Materiales de uso en retos de circuitos del Escalón E3 y E4.</div></td>
+        <td><span class="nivel-band rb2">Nivel 2 · B</span></td>
+        <td style="text-align:center" class="r-price">1 lote</td>
+        <td class="r-price">$120</td>
+        <td class="r-total">$120</td>
+        <td><a href="https://www.amazon.com/s?k=electronics+starter+kit+breadboard+classroom+sensors+stem" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+
+      <tr class="recursos-subtotal">
+        <td colspan="4">Subtotal Nivel 2</td>
+        <td style="text-align:right">$2,090</td>
+        <td></td>
+      </tr>
+
+      <!-- N3 -->
+      <tr>
+        <td><div class="r-name">LEGO Education SPIKE Prime Set 45678</div><div class="r-desc">Hub avanzado de 6 puertos, motores medianos y grandes, sensores de distancia, color y fuerza. Programación Scratch y Python. Grados 6-8.</div></td>
+        <td><span class="nivel-band rb3">Nivel 3 · C</span></td>
+        <td style="text-align:center" class="r-price">4</td>
+        <td class="r-price">$430</td>
+        <td class="r-total">$1,720</td>
+        <td><a href="https://education.lego.com/en-us/products/lego-education-spike-prime-set/45678/" target="_blank" class="r-link">LEGO Education</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Arduino Starter Kit R4 Classroom Pack (6 kits)</div><div class="r-desc">Paquete de 6 kits con placa UNO R4 WiFi, libro impreso de 13 proyectos guiados y voucher de certificación oficial Arduino. Para 12 estudiantes.</div></td>
+        <td><span class="nivel-band rb3">Nivel 3 · C</span></td>
+        <td style="text-align:center" class="r-price">1 pack</td>
+        <td class="r-price">$480</td>
+        <td class="r-total">$480</td>
+        <td><a href="https://www.amazon.com/Arduino-Starter-Classroom-K000007_R4-6P-Bundle/dp/B0GDW39991" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Kit de electrónica avanzada</div><div class="r-desc">Sensores ultrasónicos, infrarrojos y de temperatura; servomotores, módulos Bluetooth, actuadores y componentes pasivos. Para Escalones E5 y E6.</div></td>
+        <td><span class="nivel-band rb3">Nivel 3 · C</span></td>
+        <td style="text-align:center" class="r-price">1 lote</td>
+        <td class="r-price">$200</td>
+        <td class="r-total">$200</td>
+        <td><a href="https://www.amazon.com/s?k=arduino+sensors+kit+servo+ultrasonic+bluetooth+classroom" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+
+      <tr class="recursos-subtotal">
+        <td colspan="4">Subtotal Nivel 3</td>
+        <td style="text-align:right">$2,400</td>
+        <td></td>
+      </tr>
+
+      <!-- MOBILIARIO -->
+      <tr>
+        <td><div class="r-name">Mesas de trabajo colaborativas (4)</div><div class="r-desc">Mesas trapezoidales o rectangulares, ajustables en altura, superficie resistente. Para grupos de 3 estudiantes. Inversión única para los 3 niveles.</div></td>
+        <td><span class="nivel-band rbm">Espacio fijo</span></td>
+        <td style="text-align:center" class="r-price">4</td>
+        <td class="r-price">$280</td>
+        <td class="r-total">$1,120</td>
+        <td><a href="https://www.amazon.com/s?k=classroom+collaborative+table+stem+makerspace+adjustable+height" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Estantes metálicos + organizadores etiquetados</div><div class="r-desc">2 estantes de 5 niveles + bins organizadores clasificados por banda y escalón para gestión y custodia de los kits.</div></td>
+        <td><span class="nivel-band rbm">Espacio fijo</span></td>
+        <td style="text-align:center" class="r-price">1 lote</td>
+        <td class="r-price">$330</td>
+        <td class="r-total">$330</td>
+        <td><a href="https://www.amazon.com/s?k=metal+shelving+unit+5+tier+classroom+storage+bins+organizer" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+      <tr>
+        <td><div class="r-name">Sillas apilables (14 unidades)</div><div class="r-desc">Sillas livianas y apilables, una por estudiante activo en el espacio de trabajo. Resistentes para uso intensivo escolar.</div></td>
+        <td><span class="nivel-band rbm">Espacio fijo</span></td>
+        <td style="text-align:center" class="r-price">14</td>
+        <td class="r-price">$45</td>
+        <td class="r-total">$630</td>
+        <td><a href="https://www.amazon.com/s?k=stackable+classroom+chairs+student+lightweight+school" target="_blank" class="r-link">Amazon US</a></td>
+      </tr>
+
+      <tr class="recursos-subtotal">
+        <td colspan="4">Subtotal Mobiliario</td>
+        <td style="text-align:right">$2,080</td>
+        <td></td>
+      </tr>
+
+      <tr class="recursos-grand">
+        <td colspan="4">Total estimado de recurso didáctico + mobiliario</td>
+        <td colspan="2" style="text-align:right;color:#FCD34D;font-family:'Space Mono',monospace;font-size:20px;font-weight:700">$8,316 USD</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="nota-recursos" style="display:flex;flex-direction:column;gap:10px">
+    <div>💻 <b>Dispositivos (portátiles):</b> El programa requiere un portátil por cada 3 estudiantes (mínimo 4 portátiles por banda activa). <b>Este costo no está incluido en el presente contrato.</b> En reunión previa sostenida entre las partes, GB Neuroeducación informó que los estudiantes cuentan con dicho recurso disponible, por lo que no se contempla su adquisición. En caso de que la institución requiera portátiles adicionales, su gestión y costo corresponden exclusivamente a GB Neuroeducación.</div>
+    <div>🪑 <b>Mobiliario (mesas, estantes y sillas):</b> Los valores de mobiliario listados en la tabla anterior son una <b>sugerencia de equipamiento</b> para el espacio de trabajo. Si GB Neuroeducación dispone de un aula ya equipada con mesas de trabajo, estantería y sillas suficientes para el programa, el valor correspondiente al mobiliario (<b>$2,080 USD</b>) se resta del total estimado del recurso didáctico, quedando la inversión en materiales y kits en <b>$6,236 USD</b>. La decisión sobre el mobiliario la toma exclusivamente la institución.</div>
+    <div>⚠ Los precios listados son de referencia a junio de 2026 en Amazon US y tiendas oficiales. Se recomienda agregar un <b>10–12% por IVU de Puerto Rico (11.5%) y costos de envío</b> según el vendedor seleccionado.</div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ════ 4. SERVICIOS ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <div class="sec-text"><h2>Alcance de los servicios de TSP Academy</h2><p>Los servicios se organizan en tres fases independientes, una por nivel. Cada fase incluye los mismos componentes, calibrados para la banda etaria y el escalón correspondiente.</p></div>
+  </div>
+
+  <div class="servicios-wrap">
+
+    <!-- NIVEL 1 -->
+    <div class="serv-nivel">
+      <div class="sn-head n1">
+        <div class="sn-title"><h3>Fase 1 — Nivel 1 · Banda A</h3><small>Escalones E1 + E2 · Banda A (3–5 años) · Duración: 8 meses</small></div>
+        <div class="sn-value">$2,800 USD</div>
+      </div>
+      <div class="sn-body">
+        <div class="sn-col">
+          <h4>Entregables incluidos</h4>
+          <ul>
+            <li>Diseño pedagógico completo del Escalón E1 y E2 — retos, secuencias de aprendizaje y criterios de evaluación por evidencias</li>
+            <li>Cartillas digitales para el Nivel 1 — versión estudiante y versión docente, alojadas en la plataforma Ludens</li>
+            <li>Capacitación docente para el Nivel 1 — modalidad virtual grabada; incluye metodología ABR, manejo del ritual de sesión y gestión de células de trabajo</li>
+            <li>Proyecto Integrador de Cierre (ABP) del Nivel 1 — guía completa para el docente y los estudiantes</li>
+            <li>Configuración de Ludens para el Nivel 1 — cartillas, registro de asistencia y células de trabajo</li>
+            <li>Acompañamiento virtual durante los 8 meses de implementación — sesión mensual + soporte asíncrono</li>
+          </ul>
+        </div>
+        <div class="sn-col">
+          <h4>Condiciones específicas</h4>
+          <ul>
+            <li>Las cartillas son de formato <b>digital</b>. No se incluye impresión ni envío de material físico</li>
+            <li>La capacitación docente queda grabada y disponible en Ludens antes del inicio de clases del Nivel 1</li>
+            <li>El acompañamiento incluye una sesión mensual de videoconferencia de 60 minutos y soporte por canal digital acordado entre las partes</li>
+            <li class="excl">No incluye desplazamiento presencial del consultor (ver sección de opcionales)</li>
+            <li class="excl">No incluye portátiles ni dispositivos para estudiantes</li>
+            <li class="excl">No incluye adquisición de kits ni materiales físicos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- NIVEL 2 -->
+    <div class="serv-nivel">
+      <div class="sn-head n2">
+        <div class="sn-title"><h3>Fase 2 — Nivel 2 · Banda B</h3><small>Escalones E3 + E4 · Banda B (6–10 años) · Duración: 8 meses</small></div>
+        <div class="sn-value">$2,800 USD</div>
+      </div>
+      <div class="sn-body">
+        <div class="sn-col">
+          <h4>Entregables incluidos</h4>
+          <ul>
+            <li>Diseño pedagógico completo del Escalón E3 y E4 — retos, secuencias de aprendizaje y criterios de evaluación por evidencias</li>
+            <li>Cartillas digitales para el Nivel 2 — versión estudiante y versión docente, alojadas en la plataforma Ludens</li>
+            <li>Capacitación docente para el Nivel 2 — modalidad virtual grabada; incluye manejo de SPIKE Essential, micro:bit y circuitos básicos</li>
+            <li>Proyecto Integrador de Cierre (ABP) del Nivel 2 — guía completa para el docente y los estudiantes</li>
+            <li>Activación y configuración de Ludens para el Nivel 2</li>
+            <li>Acompañamiento virtual durante los 8 meses de implementación — sesión mensual + soporte asíncrono</li>
+          </ul>
+        </div>
+        <div class="sn-col">
+          <h4>Condiciones específicas</h4>
+          <ul>
+            <li>Las cartillas son de formato <b>digital</b>. No se incluye impresión ni envío de material físico</li>
+            <li>Esta fase se activa una vez recibido el pago correspondiente, de acuerdo al cronograma de mutuo acuerdo</li>
+            <li>La capacitación docente del Nivel 2 incluye el manejo técnico de los kits SPIKE Essential y micro:bit</li>
+            <li class="excl">No incluye desplazamiento presencial del consultor</li>
+            <li class="excl">No incluye portátiles ni dispositivos para estudiantes</li>
+            <li class="excl">No incluye adquisición de kits ni materiales físicos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- NIVEL 3 -->
+    <div class="serv-nivel">
+      <div class="sn-head n3">
+        <div class="sn-title"><h3>Fase 3 — Nivel 3 · Banda C</h3><small>Escalones E5 + E6 · Banda C (11–14 años) · Duración: 8 meses</small></div>
+        <div class="sn-value">$2,800 USD</div>
+      </div>
+      <div class="sn-body">
+        <div class="sn-col">
+          <h4>Entregables incluidos</h4>
+          <ul>
+            <li>Diseño pedagógico completo del Escalón E5 y E6 — retos, secuencias de aprendizaje y criterios de evaluación por evidencias</li>
+            <li>Cartillas digitales para el Nivel 3 — versión estudiante y versión docente, alojadas en la plataforma Ludens</li>
+            <li>Capacitación docente para el Nivel 3 — modalidad virtual grabada; incluye SPIKE Prime, Python y Arduino</li>
+            <li>Proyecto Integrador de Cierre (ABP) del Nivel 3 — robot autónomo con presentación en feria pública</li>
+            <li>Activación y configuración de Ludens para el Nivel 3</li>
+            <li>Acompañamiento virtual durante los 8 meses de implementación — sesión mensual + soporte asíncrono</li>
+          </ul>
+        </div>
+        <div class="sn-col">
+          <h4>Condiciones específicas</h4>
+          <ul>
+            <li>Las cartillas son de formato <b>digital</b>. No se incluye impresión ni envío de material físico</li>
+            <li>Esta fase se activa una vez recibido el pago correspondiente, de acuerdo al cronograma de mutuo acuerdo</li>
+            <li>La capacitación del Nivel 3 cubre programación en texto (Python / C++) y electrónica abierta con Arduino UNO R4</li>
+            <li class="excl">No incluye desplazamiento presencial del consultor</li>
+            <li class="excl">No incluye portátiles ni dispositivos para estudiantes</li>
+            <li class="excl">No incluye adquisición de kits ni materiales físicos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ════ 5. CONDICIONES DE PAGO ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <div class="sec-text"><h2>Valor total y condiciones de pago</h2><p>El valor total de los servicios de TSP Academy es de <b>USD $8,400</b>. El pago se realiza de forma escalonada según avance en los entregables.</p></div>
+  </div>
+
+  <div class="pagos-timeline">
+    <div class="pago-row header-row">
+      <span></span>
+      <span>Concepto</span>
+      <span>Condición de pago</span>
+      <span style="text-align:right;padding-right:16px">Valor</span>
+    </div>
+
+    <div class="pago-row">
+      <div class="pn-num">★</div>
+      <div class="pc">
+        <b>Pago inicial — firma del contrato</b>
+        <span>Anticipo que confirma el inicio del acuerdo y habilita el arranque del diseño del Nivel 1</span>
+      </div>
+      <div class="pd">A la firma del contrato, antes de cualquier entrega</div>
+      <div class="pm firma"><div class="pv">$1,500</div><div class="pp">17.9% del total</div></div>
+    </div>
+
+    <div class="pago-row">
+      <div class="pn-num" style="color:var(--N1)">1</div>
+      <div class="pc">
+        <b>Pago Fase 1 — Nivel 1</b>
+        <span>Saldo proporcional al anticipo ya recibido, contra entrega de cartillas digitales N1 y capacitación docente N1</span>
+      </div>
+      <div class="pd">Contra entrega verificable del material del Nivel 1, según cronograma de mutuo acuerdo</div>
+      <div class="pm"><div class="pv">$1,300</div><div class="pp">Complemento hasta $2,800 N1</div></div>
+    </div>
+
+    <div class="pago-row">
+      <div class="pn-num" style="color:var(--N2)">2</div>
+      <div class="pc">
+        <b>Pago Fase 2 — Nivel 2</b>
+        <span>Pago completo del Nivel 2, contra entrega de cartillas digitales N2 y capacitación docente N2</span>
+      </div>
+      <div class="pd">Contra entrega verificable del material del Nivel 2, según cronograma de mutuo acuerdo</div>
+      <div class="pm"><div class="pv">$2,800</div><div class="pp">100% Fase 2</div></div>
+    </div>
+
+    <div class="pago-row">
+      <div class="pn-num" style="color:var(--N3)">3</div>
+      <div class="pc">
+        <b>Pago Fase 3 — Nivel 3</b>
+        <span>Pago completo del Nivel 3, contra entrega de cartillas digitales N3, capacitación docente N3 y ABP final</span>
+      </div>
+      <div class="pd">Contra entrega verificable del material del Nivel 3, según cronograma de mutuo acuerdo</div>
+      <div class="pm"><div class="pv">$2,800</div><div class="pp">100% Fase 3</div></div>
+    </div>
+
+    <div class="pago-row total-row">
+      <div class="pn-num" style="font-size:14px">∑</div>
+      <div class="pc"><b>Total servicios TSP Academy</b><span>4 pagos · distribución proporcional a entregables</span></div>
+      <div class="pd">El cronograma de fechas exactas se define de mutuo acuerdo entre las partes al momento de la firma</div>
+      <div class="pm total-final"><div class="pv">$8,400</div><div class="pp">USD · Valor total del contrato</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px;background:var(--gold-light);border:1px solid var(--gold-border);border-radius:8px;padding:13px 16px;font-size:13.5px;color:#78350F">
+    <b>Moneda y forma de pago:</b> Todos los valores están expresados en dólares estadounidenses (USD). El contrato debe especificar el medio de pago acordado entre las partes (transferencia bancaria internacional, plataforma de pagos, u otro). Las fechas exactas de cada pago quedan sujetas al <b>cronograma de entregables de mutuo acuerdo</b>, que se define y firma como anexo del contrato.
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ════ 6. EXCLUSIONES ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">6</div>
+    <div class="sec-text"><h2>Alcances, exclusiones y supuestos</h2><p>El contrato debe dejar explícito qué está y qué no está dentro del servicio para evitar malentendidos.</p></div>
+  </div>
+  <div class="excl-grid">
+    <div class="excl-card in">
+      <h4>✓ Incluido en el contrato</h4>
+      <ul>
+        <li>Diseño pedagógico de los 3 niveles (6 escalones, retos, secuencias y evaluación)</li>
+        <li>Cartillas digitales — versión estudiante y versión docente por cada nivel</li>
+        <li>Capacitación docente virtual grabada por nivel (metodología + técnica)</li>
+        <li>Proyecto Integrador de Cierre (ABP) por cada nivel</li>
+        <li>Acceso y configuración de la plataforma Ludens durante la vigencia del contrato</li>
+        <li>Acompañamiento virtual mensual durante la implementación de cada nivel</li>
+        <li>Soporte asíncrono por canal digital acordado entre las partes</li>
+        <li>Licencia de uso institucional no exclusiva del material curricular</li>
+      </ul>
+    </div>
+    <div class="excl-card out">
+      <h4>✕ No incluido en el contrato</h4>
+      <ul>
+        <li>Adquisición de kits, materiales físicos y mobiliario (son activos del colegio)</li>
+        <li>Portátiles o dispositivos para los estudiantes — en reunión previa GB Neuroeducación informó que los estudiantes cuentan con 1 portátil por cada 3 estudiantes</li>
+        <li>Desplazamiento presencial del consultor (disponible como servicio adicional opcional)</li>
+        <li>Impresión de cartillas u otros materiales físicos</li>
+        <li>Reposición de materiales fungibles consumidos durante el programa</li>
+        <li>Traducción de contenidos a idiomas distintos al español</li>
+        <li>Contratación ni pago del docente del colegio responsable de la implementación</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ════ 7. FIRMA ════ -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">7</div>
+    <div class="sec-text"><h2>Datos para la formalización del contrato</h2><p>El abogado de GB debe completar los campos marcados antes de redactar el documento final.</p></div>
+  </div>
+  <div class="firmas">
+    <div class="firma-block">
+      <div class="ftag">Proveedor del servicio</div>
+      <div class="ffields">
+        <div class="ffield"><b>Nombre:</b> Hansel Peña Díaz</div>
+        <div class="ffield"><b>C.C.:</b> 94.300.774</div>
+        <div class="ffield"><b>Expedida en:</b> Pradera, Valle del Cauca</div>
+        <div class="ffield"><b>Empresa:</b> TSP Academy</div>
+        <div class="ffield"><b>País:</b> Colombia</div>
+        <div class="ffield"><b>Correo:</b> <span style="color:#9CA3AF;font-style:italic">[Completar]</span></div>
+        <div class="ffield"><b>Cuenta banco:</b> <span style="color:#9CA3AF;font-style:italic">[Para cláusula de pagos]</span></div>
+      </div>
+      <div class="fline"></div>
+      <div class="fname">Hansel Peña Díaz</div>
+      <div class="frole">Consultor pedagógico STEAM · TSP Academy</div>
+    </div>
+    <div class="firma-block">
+      <div class="ftag">Cliente — GB Neuroeducación</div>
+      <div class="ffields">
+        <div class="ffield"><b>Institución:</b> GB Neuroeducación</div>
+        <div class="ffield"><b>País:</b> Puerto Rico</div>
+        <div class="ffield"><b>Representante:</b> <span style="color:#9CA3AF;font-style:italic">[Completar]</span></div>
+        <div class="ffield"><b>Cargo:</b> <span style="color:#9CA3AF;font-style:italic">[Director / Rector / Rep. legal]</span></div>
+        <div class="ffield"><b>ID legal:</b> <span style="color:#9CA3AF;font-style:italic">[Completar]</span></div>
+        <div class="ffield"><b>Correo oficial:</b> <span style="color:#9CA3AF;font-style:italic">[Completar]</span></div>
+        <div class="ffield"><b>Dirección legal:</b> <span style="color:#9CA3AF;font-style:italic">[Completar]</span></div>
+      </div>
+      <div class="fline"></div>
+      <div class="fname" style="color:#9CA3AF;font-style:italic">[Firma del representante legal]</div>
+      <div class="frole">Representante legal · GB Neuroeducación</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <b>TSP Academy · Hansel Peña Díaz</b> · tspacademy.com.co<br>
+  Documento de alcances para elaboración de contrato · GB Neuroeducación · Puerto Rico · Junio 2026<br>
+  Este documento es un insumo técnico-pedagógico. El contrato formal debe ser elaborado y validado por el abogado de GB Neuroeducación.
+</footer>
+
+</body>
+</html>
